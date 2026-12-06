@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run standalone selftests and multi-process adversarial proof
+        run: |
+          python writer.py selftest
+          python lock.py selftest
+          python state.py selftest
+          python receipts.py selftest
+          python harness.py selftest
+          python prove.py
